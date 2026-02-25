@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'NDot';
+  src:
+    url('/fonts/Ndot-57.woff2') format('woff2'),
+    url('/fonts/Ndot-55.woff2') format('woff2'),
+    local('NDot'),
+    local('Ndot-57'),
+    local('Ndot-55');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ndot-55';
+  src:
+    url('/fonts/Ndot-55.woff2') format('woff2'),
+    local('Ndot-55');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ndot-57';
+  src:
+    url('/fonts/Ndot-57.woff2') format('woff2'),
+    local('Ndot-57');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Cream Design System ──────────────────────────────── */
+:root {
+  /* Cream palette */
+  --cream-50:  #fdfbf7;
+  --cream-100: #f7f2ea;
+  --cream-200: #efe6d8;
+  --cream-300: #e3d5c0;
+
+  /* Ink palette */
+  --ink-900: #1a1a1a;
+  --ink-700: #404040;
+  --ink-500: #6b6b6b;
+  --ink-300: #9a9a9a;
+  --ink-100: #d4d4d4;
+
+  /* Semantic tokens */
+  --background:      var(--cream-50);
+  --surface:         var(--cream-100);
+  --surface-hover:   var(--cream-200);
+  --foreground:      var(--ink-900);
+  --foreground-muted: var(--ink-500);
+
+  /* Glass */
+  --glass-bg:     rgba(253, 251, 247, 0.72);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* Accents */
+  --accent:       var(--ink-700);
+  --accent-light: rgba(64, 64, 64, 0.1);
+
+  /* Energy */
+  --energy-green:  #1c5731;
+  --energy-yellow: #c5940c;
+  --energy-red:    #972e28;
+
+  /* Borders */
+  --border:       rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.15);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Typography */
+  --font-dot:     'NDot', 'Ndot-55', 'Ndot-57', var(--font-dotmatrix), 'Space Mono', monospace;
+  --font-primary: var(--font-inter), system-ui, sans-serif;
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@theme inline {
+  --color-background:       var(--background);
+  --color-foreground:       var(--foreground);
+  --color-surface:          var(--surface);
+  --color-surface-hover:    var(--surface-hover);
+  --color-border:           var(--border);
+  --color-accent:           var(--accent);
+  --color-glass-bg:         var(--glass-bg);
+  --color-glass-border:     var(--glass-border);
+  --color-energy-green:     var(--energy-green);
+  --color-energy-yellow:    var(--energy-yellow);
+  --color-energy-red:       var(--energy-red);
+  --color-cream-50:         var(--cream-50);
+  --color-cream-100:        var(--cream-100);
+  --color-cream-200:        var(--cream-200);
+  --color-cream-300:        var(--cream-300);
+  --color-ink-900:          var(--ink-900);
+  --color-ink-700:          var(--ink-700);
+  --color-ink-500:          var(--ink-500);
+  --color-ink-300:          var(--ink-300);
+  --font-sans:   var(--font-primary);
+  --font-mono:   var(--font-dot);
+}
+
+/* ─── Base Reset ──────────────────────────────────────── */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+/* Ambient background gradient drift */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%,  rgba(239,230,216,0.5) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(227,213,192,0.35) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: bgDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgDrift {
+  0%   { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 1;   transform: scale(1.04) translate(1%, 1%); }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 2px; }
+
+::selection { background: rgba(64,64,64,0.15); color: var(--ink-900); }
+
+/* ─── Glass Components ───────────────────────────────── */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Specular sweep overlay – animated on hover */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.18) 0%,
+    transparent 50%,
+    rgba(255,255,255,0.06) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-premium);
+  pointer-events: none;
+}
+.glass-card:hover::before { opacity: 1; }
+
+.glass-card-sm {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s var(--ease-premium), transform 0.2s var(--ease-premium);
+}
+.glass-card-sm:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+  transform: translateY(-1px);
+}
+
+/* ─── Skeleton Loader ────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--cream-200) 25%,
+    var(--cream-100) 50%,
+    var(--cream-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer .4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Animations ─────────────────────────────────────── */
+@keyframes breathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.015); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-5px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50%       { box-shadow: 0 0 24px 4px rgba(64,64,64,0.1); }
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+
+.animate-breathe   { animation: breathe 4s ease-in-out infinite; }
+.animate-float     { animation: float 6s ease-in-out infinite; }
+.animate-glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+.animate-page-in   { animation: pageIn 0.5s var(--ease-premium) both; }
+
+/* ─── Dot Matrix Text ────────────────────────────────── */
+.font-dot {
+  font-family: var(--font-dot);
+  letter-spacing: 0.04em;
+}
+
+.dot-glow {
+  text-shadow:
+    0 0 8px  rgba(26,26,26,0.12),
+    0 0 16px rgba(26,26,26,0.06);
+}
+
+/* ─── Reduced Motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  body::before { animation: none; }
+}

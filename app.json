@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Glass Fitness",
+    "slug": "glass-fitness",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
